@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripZone Master Guide</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --panel: #fffdf8;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #e5dccf;
+      --accent: #b45309;
+      --accent-soft: #fff1db;
+      --code-bg: #1f2937;
+      --code-text: #f9fafb;
+      --green: #0f766e;
+      --blue: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      background: linear-gradient(180deg, #f8f2e6 0%, var(--bg) 100%);
+      color: var(--text);
+    }
+
+    .wrap {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #ffe7ba 0%, #fffdf8 35%, #fff9f0 100%);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 18px 50px rgba(72, 53, 32, 0.08);
+      margin-bottom: 24px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      margin-top: 28px;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-top: 20px;
+    }
+
+    p, li {
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .flow {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .flow-step {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .arrow {
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95em;
+      background: #f3efe7;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 16px;
+      border-radius: 16px;
+      overflow: auto;
+      border: 1px solid #394150;
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .tip, .warn, .remember {
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    .tip strong { color: var(--green); }
+    .warn strong { color: #b91c1c; }
+    .remember strong { color: var(--blue); }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .table th, .table td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .table th {
+      background: #fbf5ea;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="badge">TripZone Study Master Guide</div>
+      <h1>TripZone 전체 그림을 한 번에 잡는 종합 해설서</h1>
+      <p class="lead">
+        이 문서는 <strong>Spring Boot 초보자</strong>가 “이 프로젝트가 뭐고, 프론트에서 어떤 요청이 와서,
+        백엔드 어느 클래스를 거쳐, 어떤 Entity/DTO/Repository를 사용하고, 최종적으로 어떤 JSON이 프론트로 돌아가는지”
+        를 한 번에 이해하도록 만들기 위한 종합 가이드입니다.
+      </p>
+      <p class="lead">
+        특히 어려운 부분인 <strong>JWT 인증</strong>, <strong>마이페이지 데이터 조립</strong>,
+        <strong>예약/결제/위시리스트 연결</strong>은 코드 예시를 함께 넣었습니다.
+      </p>
+      <p class="lead">
+        그리고 이 가이드는 딱딱하게 정의만 던지지 않으려고 했습니다.
+        실무에서 많이 막히는 지점, 초보자가 자주 실수하는 포인트,
+        "여기 대충 넘기면 나중에 어디서 다시 터지는지"까지 같이 짚어 주는 쪽으로 설명합니다.
+      </p>
+      <p class="lead">
+        용어가 낯설다면 먼저
+        <code>C:\SpringBootProject\workspace\TripZoneProjectCommented\docs\05_BEGINNER_GLOSSARY.md</code>
+        를 같이 읽는 것을 추천합니다.
+      </p>
+      <p class="lead">
+        자바가 유독 낯설게 느껴진다면
+        <code>C:\SpringBootProject\workspace\TripZoneProjectCommented\docs\06_LANGUAGE_BRIDGE_JAVA_JS_PYTHON.md</code>
+        도 함께 보면 좋습니다. 이 문서는 JavaScript, Python뿐 아니라 C 언어와도 비교해 둬서,
+        구조체, 함수, 메모리 감각으로 자바를 이해하는 데도 도움을 줍니다.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>1. 이 사이트는 어떤 서비스인가</h2>
+      <p>
+        TripZone은 사용자가 숙소를 찾고, 예약하고, 결제하고, 마이페이지에서 자기 데이터를 확인하는 여행/숙박 서비스입니다.
+        그래서 프로젝트의 핵심 도메인은 자연스럽게 <code>User</code>, <code>Lodging</code>, <code>Room</code>,
+        <code>Booking</code>, <code>Payment</code>, <code>WishList</code> 로 이어집니다.
+      </p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>프론트엔드</h3>
+          <p>사용자가 버튼을 누르고 화면을 보는 곳입니다.</p>
+          <p><code>C:\SpringBootProject\workspace\real-final-trip-zone\frontend</code></p>
+        </div>
+        <div class="card">
+          <h3>백엔드 컨트롤러</h3>
+          <p>프론트에서 보낸 URL/JSON 요청을 처음 받습니다.</p>
+        </div>
+        <div class="card">
+          <h3>서비스</h3>
+          <p>업무 규칙을 처리하고, 여러 Repository/Entity/DTO를 조합합니다.</p>
+        </div>
+        <div class="card">
+          <h3>리포지토리/DB</h3>
+          <p>Oracle DB와 직접 연결되어 데이터를 읽고 저장합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. 풀스택 전체 흐름</h2>
+      <div class="flow">
+        <div class="flow-step"><strong>1단계. 프론트 화면</strong><br />React 페이지에서 사용자가 버튼 클릭 또는 폼 입력</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>2단계. 프론트 서비스</strong><br /><code>mypageService.js</code> 같은 파일이 API 호출 함수 실행</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>3단계. appClient</strong><br /><code>Authorization: Bearer ...</code> 헤더를 붙여 HTTP 요청 전송</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>4단계. Spring Security 필터</strong><br /><code>JwtAuthenticationFilter</code>가 토큰 검증 후 사용자 인증 정보 생성</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>5단계. Controller</strong><br />요청 DTO와 principal을 받아 Service 호출</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>6단계. Service</strong><br />Repository 여러 개를 사용해 Entity 조회/검증/가공 후 응답 DTO 생성</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>7단계. Repository</strong><br />JPA가 Oracle DB에서 실제 데이터 조회/저장</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step"><strong>8단계. 응답 반환</strong><br />DTO → JSON → 프론트 화면 렌더링</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2-1. 이 가이드를 읽을 때 꼭 같이 챙길 감각</h2>
+      <div class="tip">
+        <strong>처음부터 세부 코드에 바로 파고들지 마세요.</strong><br />
+        초보자일수록 한 줄 한 줄 붙잡기 전에
+        "이 기능이 프론트에서 시작해서 백엔드 어느 계층을 거쳐 DB까지 가는지"
+        큰 그림부터 잡아 두는 편이 훨씬 덜 헤맵니다.
+      </div>
+      <ul>
+        <li><strong>DTO</strong> 는 Entity 복사본이 아니라, 화면이나 API 목적에 맞게 다시 포장한 결과물이라고 보는 게 좋습니다.</li>
+        <li><strong>JWT</strong> 는 <code>JSON Web Token</code> 의 줄임말이고, 로그인 사용자를 서버가 식별하는 데 쓰이는 토큰입니다.</li>
+        <li><strong>CORS</strong> 는 <code>Cross-Origin Resource Sharing</code> 의 줄임말이고, 프론트와 백엔드 주소가 다를 때 브라우저가 통신을 허용할지 검사하는 규칙입니다.</li>
+        <li>애노테이션은 이름만 읽지 말고, <code>fetch = FetchType.LAZY</code>, <code>nullable = false</code>, <code>access = AccessLevel.PROTECTED</code> 같은 옵션값까지 같이 읽어야 진짜 동작이 보입니다.</li>
+        <li>메서드는 "무슨 기능이다"에서 끝내지 말고, 입력값, 반환값, 왜 여기서 쓰는지, 다음 흐름이 어디로 가는지까지 같이 보는 습관이 중요합니다.</li>
+      </ul>
+      <div class="warn">
+        <strong>진짜 자주 하는 실수</strong><br />
+        DTO를 안 쓰고 Entity를 바로 프론트로 넘기기 시작하면, 처음엔 빨라 보여도 화면 요구사항이 바뀔 때 백엔드가 크게 꼬이기 쉽습니다.
+        이런 건 초반엔 잘 안 보이는데, 프로젝트가 커질수록 차이가 정말 커집니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2-1. 쉬워 보이는 파일도 절대 가볍지 않다</h2>
+      <p>
+        초보자들은 보통 이런 파일을 건너뛰기 쉽습니다.
+      </p>
+      <ul>
+        <li><code>TripZoneProjectApplication.java</code></li>
+        <li><code>RootConfig.java</code></li>
+        <li><code>CustomServletConfig.java</code></li>
+        <li><code>PageRequestDTO.java</code></li>
+        <li><code>PageResponseDTO.java</code></li>
+      </ul>
+      <p>
+        그런데 실무에서는 이런 파일이 전체 구조를 이해하는 데 정말 중요합니다.
+        왜냐하면 이 파일들이
+        <strong>앱이 어떻게 켜지고, 공용 도구가 어떻게 등록되고, 프론트-백엔드 통신이 어떻게 허용되고, 페이징이 어떤 구조로 움직이는지</strong>
+        를 보여주기 때문입니다.
+      </p>
+      <div class="tip">
+        <strong>선배의 팁</strong><br />
+        화려한 비즈니스 로직부터 달려들기보다,
+        먼저 "앱이 어떻게 시작되는지", "설정은 어디서 먹는지", "공통 DTO는 어떤 모양인지"를 잡아두면
+        뒤에 나오는 어려운 코드가 훨씬 덜 낯설어집니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. 초보자가 제일 먼저 알아야 하는 핵심 Entity 관계</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Entity</th>
+            <th>의미</th>
+            <th>주로 누가 사용하나</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>User</code></td>
+            <td>회원 1명의 핵심 정보</td>
+            <td>인증, 마이페이지, 관리자 회원 관리, 예약자 식별</td>
+          </tr>
+          <tr>
+            <td><code>Lodging</code></td>
+            <td>숙소 본체 정보</td>
+            <td>숙소 목록/상세, 위시리스트, 예약 표시</td>
+          </tr>
+          <tr>
+            <td><code>Room</code></td>
+            <td>예약 가능한 객실 정보</td>
+            <td>예약 생성, 객실 재고 확인, 숙소 상세</td>
+          </tr>
+          <tr>
+            <td><code>Booking</code></td>
+            <td>누가 어떤 객실을 언제 예약했는지</td>
+            <td>예약 내역, 마이페이지, 결제 연결</td>
+          </tr>
+          <tr>
+            <td><code>Payment</code></td>
+            <td>결제/환불 데이터</td>
+            <td>결제 내역, 관리자 확인, 예약-결제 연결</td>
+          </tr>
+          <tr>
+            <td><code>WishList</code></td>
+            <td>회원이 찜한 숙소</td>
+            <td>마이페이지 위시리스트</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>4. 가장 어려운 부분 1: JWT 토큰 인증 흐름</h2>
+      <p>
+        초보자가 가장 헷갈려하는 질문은 이것입니다.
+        <strong>“토큰이 어디서 생기고, 어디로 가고, 왜 컨트롤러에서 principal로 바로 받는 거지?”</strong>
+      </p>
+      <p>
+        여기서 <strong>JWT</strong> 는 <code>JSON Web Token</code> 의 줄임말입니다.
+        이름만 보면 어려워 보이지만, 일단은
+        <strong>"로그인한 사용자를 서버가 식별하기 위해 들고 다니는 출입증 같은 문자열"</strong>
+        이라고 생각하고 들어오면 훨씬 덜 무섭습니다.
+      </p>
+
+      <div class="tip">
+        <strong>핵심 한 줄</strong><br />
+        로그인 성공 시 백엔드가 토큰을 만들고, 프론트가 그 토큰을 헤더에 실어 보내면,
+        백엔드 필터가 그 토큰을 읽어 <code>AuthUserPrincipal</code>로 바꾼 뒤 컨트롤러에 넘깁니다.
+      </div>
+
+      <h3>프론트 시작점</h3>
+      <pre><code>const API_BASE_URL = "http://127.0.0.1:8080";
+
+function buildHeaders(hasBody = false) {
+  const headers = {};
+  const session = readAuthSession();
+
+  if (session?.accessToken) {
+    headers.Authorization = `Bearer ${session.accessToken}`;
+  }
+
+  return headers;
+}</code></pre>
+
+      <p class="muted">
+        위 코드는 프론트
+        <code>C:\SpringBootProject\workspace\real-final-trip-zone\frontend\src\lib\appClient.js</code>
+        에서 실제로 토큰을 헤더에 넣는 핵심 부분입니다.
+      </p>
+
+      <h3>백엔드에서 토큰을 읽는 곳</h3>
+      <pre><code>String authorizationHeader = request.getHeader("Authorization");
+
+if (authorizationHeader != null && authorizationHeader.startsWith("Bearer ")) {
+    String token = authorizationHeader.substring(7);
+
+    if (jwtProvider.validateToken(token)) {
+        Long userNo = jwtProvider.getUserNo(token);
+        AuthUserPrincipal authUser = customUserDetailsService.loadUserByUserNo(userNo);
+        SecurityContextHolder.getContext().setAuthentication(authentication);
+    }
+}</code></pre>
+
+      <p>
+        이 코드는
+        <code>JwtAuthenticationFilter</code> 에 있는 흐름입니다.
+        즉, 컨트롤러보다 먼저 토큰을 읽고, 유효하면 DB에서 사용자 정보를 다시 조회한 뒤,
+        현재 요청의 로그인 사용자를 시큐리티 컨텍스트에 넣습니다.
+      </p>
+
+      <h3>그래서 컨트롤러는 이렇게 받습니다</h3>
+      <pre><code>public MypageDTO.HomeResponse getHome(
+    @AuthenticationPrincipal AuthUserPrincipal principal
+) {
+    return mypageService.getHome(principal.getUserNo());
+}</code></pre>
+
+      <div class="remember">
+        <strong>기억 포인트</strong><br />
+        <code>@AuthenticationPrincipal</code> 은 마법이 아니라,
+        앞단의 <code>JwtAuthenticationFilter</code> 가 이미 인증을 끝내놨기 때문에 가능한 것입니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. 가장 어려운 부분 2: 마이페이지는 왜 서비스에서 데이터를 많이 조립하나</h2>
+      <p>
+        마이페이지 화면은 한 테이블만으로는 안 나옵니다.
+        예를 들어 홈 화면 하나를 만들기 위해서도 사용자, 예약, 쿠폰, 결제, 위시리스트를 같이 읽어야 합니다.
+      </p>
+
+      <pre><code>User user = getUser(userNo);
+List&lt;Booking&gt; bookings = bookingRepository.findMypageBookings(userNo);
+List&lt;UserCoupon&gt; coupons = userCouponRepository.findMypageCoupons(userNo);
+List&lt;Payment&gt; payments = paymentRepository.findMypagePayments(userNo);
+List&lt;WishList&gt; wishlists = loadWishlistRows(userNo);
+
+return MypageDTO.HomeResponse.builder()
+    .profileSummary(...)
+    .overview(...)
+    .menus(...)
+    .build();</code></pre>
+
+      <p>
+        이 흐름은
+        <code>MypageServiceImpl.getHome(Long userNo)</code> 에 있습니다.
+        여기서 <code>userNo</code> 는 컨트롤러가 principal에서 꺼낸 로그인 사용자 번호입니다.
+      </p>
+
+      <div class="warn">
+        <strong>왜 Controller에서 바로 안 하지?</strong><br />
+        컨트롤러는 요청/응답 연결만 맡고, 실제 업무 조립은 서비스가 맡아야
+        코드가 덜 꼬이고 재사용이 쉬워집니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>6. 가장 어려운 부분 3: 예약 생성과 오버부킹 방지</h2>
+      <p>
+        예약 기능은 단순 insert가 아닙니다. 날짜 겹침, 객실 수, 쿠폰 사용, 금액 계산까지 같이 봐야 합니다.
+      </p>
+
+      <pre><code>Room room = roomRepository.findByRoomNo(request.getRoomNo())
+    .orElseThrow(...);
+
+validateBookingRequest(request, room);
+validateRoomAvailability(request, room);
+
+long nights = ChronoUnit.DAYS.between(
+    request.getCheckInDate().toLocalDate(),
+    request.getCheckOutDate().toLocalDate()
+);
+
+Booking booking = Booking.builder()
+    .user(user)
+    .room(room)
+    .status(BookingStatus.PENDING)
+    .build();
+
+Booking savedBooking = mypageBookingRepository.save(booking);</code></pre>
+
+      <p>
+        여기서 핵심은 <code>roomNo</code> 같은 프론트 입력값이 바로 DB row가 되는 게 아니라,
+        먼저 <code>Room</code> 엔티티로 바뀌고 검증을 거친 뒤, 최종적으로 <code>Booking</code> 엔티티를 생성한다는 점입니다.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6-1. 결제는 왜 생각보다 복잡한가</h2>
+      <p>
+        초보자 때는 결제를 보면 보통 “결제 테이블에 한 줄 저장하면 끝 아닌가?”라고 생각하기 쉬워요.
+        그런데 실제 서비스에서는 결제가 다른 데이터와 엄청 많이 연결됩니다.
+      </p>
+
+      <pre><code>Payment payment = paymentRepository.findById(paymentNo)...;
+Booking booking = payment.getBooking();
+
+payment.changePaymentStatus(PaymentStatus.CANCELED);
+payment.changeCanceledAt(LocalDateTime.now());
+booking.cancel();
+
+Room room = booking.getRoom();
+room.changeStatus(RoomStatus.AVAILABLE);</code></pre>
+
+      <p>
+        이 코드 흐름만 봐도 알 수 있죠.
+        결제 취소는 <code>Payment</code> 하나만 바꾸는 게 아니라,
+        연결된 <code>Booking</code>, <code>Room</code>, 경우에 따라 <code>MileageHistory</code> 까지 같이 움직입니다.
+      </p>
+
+      <div class="remember">
+        <strong>기억 포인트</strong><br />
+        실무 서비스는 “한 테이블만 고치는 기능”보다
+        “연결된 여러 도메인을 함께 맞춰야 하는 기능”이 훨씬 많습니다.
+        결제/예약/환불이 대표적인 예예요.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>7. 프론트와 백엔드가 실제로 만나는 파일</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>프론트 파일</th>
+            <th>역할</th>
+            <th>백엔드 연결 지점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>src/lib/appClient.js</code></td>
+            <td>공통 fetch, 헤더 구성, 토큰 부착</td>
+            <td>모든 <code>/api/*</code> 요청</td>
+          </tr>
+          <tr>
+            <td><code>src/services/mypageService.js</code></td>
+            <td>마이페이지 API 호출 함수 모음</td>
+            <td><code>MypageController</code></td>
+          </tr>
+          <tr>
+            <td><code>src/pages/common/LoginPage.jsx</code></td>
+            <td>로그인 폼 화면</td>
+            <td><code>AuthController.login()</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>7-1. JPA, JPQL, SQL, JOIN은 어떻게 같이 봐야 할까</h2>
+      <p>
+        초보자가 repository를 읽다가 제일 많이 멈추는 지점 중 하나가 바로 여기예요.
+        <strong>"이건 자바 코드인가, SQL인가, JPA인가?"</strong>
+      </p>
+      <p>
+        결론부터 말하면, 셋은 따로 노는 게 아니라 층이 다를 뿐 결국 연결되어 있습니다.
+      </p>
+      <ul>
+        <li><strong>SQL</strong>은 DB에게 직접 말하는 언어입니다.</li>
+        <li><strong>JPA</strong>는 자바 객체와 DB를 연결해 주는 기술입니다.</li>
+        <li><strong>JPQL</strong>은 SQL처럼 생겼지만 엔티티와 필드 이름으로 쓰는 조회문입니다.</li>
+      </ul>
+
+      <h3>같은 느낌을 세 방식으로 보면</h3>
+      <pre><code>// JPA 메서드 이름 방식
+findByUser_UserNo(Long userNo)
+
+// JPQL 방식
+@Query("select b from Booking b join b.room r where b.user.userNo = :userNo")
+
+-- SQL 방식
+select *
+from bookings b
+join rooms r on b.room_no = r.room_no
+where b.user_no = 1;</code></pre>
+
+      <p>
+        셋 다 결국은 "특정 사용자의 예약을 읽고 싶다"는 같은 목적을 향하고 있습니다.
+        다만 표현하는 방식이 다를 뿐이에요.
+      </p>
+
+      <div class="tip">
+        <strong>선배 팁</strong><br />
+        JPA를 쓴다고 SQL 감각이 필요 없는 건 아닙니다.
+        오히려 join이 길어질수록
+        "지금 어느 테이블(엔티티)에서 출발해서 어디를 붙이고 있지?"
+        이걸 SQL 감각으로 다시 떠올릴 수 있어야 훨씬 안 막힙니다.
+      </div>
+
+      <h3>JOIN을 읽을 때는 이렇게 보면 덜 헷갈립니다</h3>
+      <ol>
+        <li>지금 출발 엔티티가 무엇인지 본다.</li>
+        <li>어디와 연결하는지 본다.</li>
+        <li>왜 연결하는지 본다. 화면에 어떤 값을 보여주려는지 떠올린다.</li>
+        <li>그 join이 단순 조건용인지, fetch join처럼 연관 데이터까지 한 번에 챙기려는 건지 구분한다.</li>
+      </ol>
+
+      <p>
+        예를 들어 <code>Booking -&gt; Room -&gt; Lodging</code> 흐름이면,
+        "예약 목록을 보여주는데 객실 이름과 숙소 이름까지 같이 보여주고 싶은 거구나"
+        라고 먼저 잡으면 쿼리가 훨씬 덜 무섭습니다.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. 이 프로젝트를 공부할 때 추천 읽기 순서</h2>
+      <ol>
+        <li><code>appClient.js</code> 와 <code>mypageService.js</code> 로 프론트 요청 흐름 파악</li>
+        <li><code>AuthController</code>, <code>JwtAuthenticationFilter</code>, <code>JwtProvider</code> 로 인증 흐름 파악</li>
+        <li><code>MypageController</code>, <code>MypageServiceImpl</code> 로 요청-응답 조립 이해</li>
+        <li><code>User</code>, <code>Booking</code>, <code>Payment</code>, <code>Room</code>, <code>Lodging</code> 으로 DB 구조 이해</li>
+        <li><code>Repository</code> 에서 실제 조회 방식과 <code>@Query</code>, <code>@EntityGraph</code>, <code>@Lock</code> 이해</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>8-1. 소셜 로그인 흐름도 같이 큰그림으로 보기</h2>
+      <p>
+        초보자가 여기서 정말 많이 헷갈립니다.
+        <strong>"구글도 소셜 로그인이고, 카카오도 소셜 로그인인데 왜 코드가 똑같지 않지?"</strong>
+        이 질문이 자연스러워요.
+      </p>
+      <ul>
+        <li><strong>구글</strong>은 프론트가 <code>idToken</code> 을 보내고, 백엔드는 그 토큰이 진짜인지 다시 검증합니다.</li>
+        <li><strong>카카오/네이버</strong>는 프론트가 <code>authorization code</code> 를 보내고, 백엔드는 그 코드로 <code>access token</code> 을 먼저 받아옵니다.</li>
+        <li>그 다음엔 provider별 응답을 <code>SocialUserInfo</code> 로 다시 정리해서 서비스 내부 흐름을 통일합니다.</li>
+      </ul>
+
+      <div class="tip">
+        <strong>실무 감각</strong><br />
+        이런 차이를 모르고 "소셜 로그인은 다 비슷하겠지" 하고 한 파일에 우겨 넣기 시작하면,
+        나중에 provider가 하나만 늘어나도 코드가 금방 지저분해집니다.
+        그래서 provider별 verifier를 나누고, 그 결과를 다시 공통 DTO로 맞추는 패턴이 꽤 자주 쓰입니다.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>9. 꼭 기억해야 할 연결 문장</h2>
+      <ul>
+        <li><strong>User</strong> 는 회원의 출발점이고, 많은 기능이 <code>userNo</code> 로 연결된다.</li>
+        <li><strong>Booking</strong> 은 <code>User</code> 와 <code>Room</code> 을 연결한다.</li>
+        <li><strong>Room</strong> 은 다시 <code>Lodging</code> 에 속한다.</li>
+        <li><strong>Payment</strong> 는 <code>Booking</code> 에 연결된다.</li>
+        <li><strong>WishList</strong> 는 <code>User</code> 와 <code>Lodging</code> 를 연결한다.</li>
+        <li>프론트는 토큰을 헤더에 넣고, 백엔드는 필터가 토큰을 <code>principal</code> 로 바꾼다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>10. 반복 숙달용 질문</h2>
+      <p>
+        이 교재는 한 번 읽고 끝내는 용도가 아니라,
+        같은 코드를 여러 번 다른 질문으로 다시 보게 만들기 위한 자료입니다.
+      </p>
+      <ul>
+        <li>이 파일은 Controller, Service, Repository, DTO, Entity 중 무엇일까?</li>
+        <li>이 클래스는 어떤 Entity를 가져다 쓰고 있을까?</li>
+        <li>이 메서드의 매개변수는 프론트에서 온 값일까, JWT principal일까, DB에서 다시 읽은 값일까?</li>
+        <li>return 값은 Entity일까 DTO일까? 왜 그렇게 설계했을까?</li>
+        <li>이 기능은 프론트 어느 파일에서 호출될까?</li>
+        <li>이 부분이 실무에서 커지면 어떤 곳부터 복잡해질까?</li>
+      </ul>
+
+      <div class="tip">
+        <strong>공부 팁</strong><br />
+        처음엔 "무슨 말인지 모르겠다"가 정상입니다.
+        대신 같은 질문을 반복하면서 코드에 다시 돌아오면,
+        어느 순간부터 파일들이 따로 노는 게 아니라 한 흐름으로 이어져 보이기 시작합니다.
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
